@@ -1,0 +1,127 @@
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+    width: 70%;
+    margin: 0 auto;
+}
+
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 150px;
+
+    & img {
+        height: 50px;
+        width: 50px;
+        border-radius: 50%;
+    }
+
+    & div {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 30px;
+    }
+
+    & div.novo_produto {
+        /* margin-right: 50px; */
+    }
+
+
+    & button {
+        border: none;
+        background-color: rgb(153, 106, 20);
+        color: white;
+        height: 35px;
+        width: 150px;
+        border-radius: 12px;
+    }
+
+    & button:hover {
+        background-color: rgb(180, 125, 23);
+        transform: translateY(-3px);
+        box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    }
+
+    & div.buttons_link {
+        font-weight: bold;
+
+    }
+
+    & a.btn_link:hover {
+        text-decoration: underline;
+
+    }
+}
+
+button, a {
+    cursor: pointer;
+}
+
+section.container_produtos {
+    display: grid;
+    grid-template-columns: 1fr;
+    justify-content: center;
+    align-items: center;
+
+    gap: 70px;
+    margin-top: 25px;
+
+    @media (min-width: 800px) and (max-width:1199) {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    @media (min-width: 1200px) {
+        grid-template-columns: 1fr 1fr 1fr;
+    }
+
+}
+
+section > div.produto {
+    display: flex;
+    flex-direction: column;
+    height: 310px;
+    width: 340px;
+    border: 1px solid rgba(0, 0, 0, 0.089);
+    border-radius: 12px;
+
+    & img {
+        height: 227px;
+        width: 340px;
+        border-radius: 12px 12px 0px 0px;
+    }
+
+    & span {
+        display: flex;
+        justify-content: space-between;
+    }
+
+    & div {
+        padding: 10px;
+    }
+
+    & p {
+        font-weight: bolder;
+    }
+
+    & p.p_description {
+        color: rgb(138, 135, 135);
+        font-weight: 400;
+        margin-top: 15px;
+    }
+
+
+}
+
+section > div.produto:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    cursor: pointer;
+}

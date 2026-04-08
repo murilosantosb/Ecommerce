@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Meus Produtos</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<nav>
+    <div class="buttons_link">
+        <a class="btn_link">Todos produtos</a>
+        <a class="btn_link">Meus produtos</a>
+    </div>
+    <div class="novo_produto">
+        <button>Novo produto</button>
+        <img src="https://tse3.mm.bing.net/th/id/OIP.EXsr8Yq55M8FynA3UnHqBgHaFB?w=820&h=557&rs=1&pid=ImgDetMain&o=7&rm=3" alt="">
+    </div>
+</nav>
+<h1>Meus Produtos</h1>
+
+<section class="container_produtos" th:if="${!produtos.isEmpty()}">
+    <div class="produto" th:each="produto : ${produtos}">
+        <img th:src="${produto.imageUrl}" alt="Imagem do produto">
+        <div>
+                <span>
+                    <p th:text="${produto.name}">/p>
+                    <p th:text="${'$'+produto.price}"></p>
+                </span>
+            <p class="p_description" th:text="${produto.description}"></p>
+        </div>
+    </div>
+</section>
+</body>
+</html>
